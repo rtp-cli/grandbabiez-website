@@ -54,7 +54,16 @@ change across all files rather than editing by hand.
 - Footer links to `/privacy.html`, `/safety.html`, `/parent-notice.html`, none of which exist
 - The header phone number is the founder's personal cell; intentional for launch only
 - Interior pages have empty slots where the original had decorative illustrations
-- No analytics installed
+
+## Analytics and advertising
+
+Google Tag Manager (`GTM-T9BT8D8Q`, managed by Kenneth Nel) is in the `<head>` of every page
+except `parent-notice.html`, which parents read before consenting for a child and must never
+track. The container carries Google Analytics, the Meta Pixel and the `gb_utm` campaign cookie, so
+do not add those tags to the pages directly. The snippet does not run when the browser sends
+Global Privacy Control; the privacy policy (Section 7.2) promises this, so keep the guard if the
+snippet is ever replaced. There is no `<noscript>` fallback, because without JavaScript the GPC
+signal can't be read. Any change to what is tracked needs the privacy policy updated first.
 
 ## Deploy
 
